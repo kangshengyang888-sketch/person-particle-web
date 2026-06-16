@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人物粒子爆炸</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <video id="camera" autoplay playsinline muted></video>
+  <canvas id="silhouetteCanvas" width="160" height="120"></canvas>
+  <canvas id="motionCanvas" hidden></canvas>
+
+  <div id="overlay">
+    <div class="panel">
+      <h1>人物粒子爆炸</h1>
+      <p>开启摄像头后，系统会识别你的人体轮廓。移动身体时，粒子会从你的形状边缘爆发并随动作流动。</p>
+      <p class="tip">提示：正对摄像头、光线充足、背景简洁。启动后静止 2 秒，右上角显示「AI 精细轮廓」表示高精度捕捉已启用。</p>
+      <div id="envWarning" class="env-warning hidden"></div>
+      <button id="startBtn">开启摄像头</button>
+      <p class="hint" id="accessHint">请通过本地服务器访问（双击 start.bat），不要直接打开 HTML 文件</p>
+      <p id="statusMsg"></p>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="meter">
+      <span>动作强度</span>
+      <div class="bar"><div id="motionBar"></div></div>
+    </div>
+    <span id="modeTag" class="mode-tag">识别中</span>
+    <button id="stopBtn" title="关闭摄像头">✕</button>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
